@@ -80,7 +80,7 @@ def report():
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(name='NameAcerto', parent=styles['Title'], fontName='Helvetica-Bold', fontSize=22, leading=28, textColor=colors.HexColor('#22654d'), alignment=TA_CENTER, spaceAfter=10))
     styles.add(ParagraphStyle(name='AcertoSmall', parent=styles['Normal'], fontSize=11, leading=15))
-    styles.add(ParagraphStyle(name='AcertoRight', parent=styles['Normal'], fontSize=9, leading=13, alignment=TA_RIGHT))
+    styles.add(ParagraphStyle(name='AcertoRight', parent=styles['Normal'], fontSize=12, leading=17, alignment=TA_RIGHT))
     story = [Paragraph(a['nome'].replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'), styles['NameAcerto']), Paragraph('RELATÓRIO DE ACERTO', ParagraphStyle(name='subtitle', parent=styles['Normal'], alignment=TA_CENTER, textColor=colors.HexColor('#64748b'), fontSize=11, leading=15, spaceAfter=20)),]
     header = ['Data', 'Caixas', 'Preço/caixa', 'Subtotal']
     tabledata = [[Paragraph(t,styles['AcertoSmall']) for t in header]]
