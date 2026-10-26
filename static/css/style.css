@@ -32,3 +32,12 @@ th,td{padding:14px 8px}
 .total strong{font-size:34px}
 .tip{font-size:14px!important}
 @media(max-width:440px){.panel{padding:17px}.lancamento{padding:15px}.fields{gap:12px}table{font-size:14px}th,td{padding:12px 6px}.line-head{font-size:17px}.entry-status{font-size:14px}}
+
+/* Numeros em destaque: digitacao, subtotais e relatorio */
+.lancamento input.data,.lancamento input.qtd,.lancamento input.preco{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.subtotal strong{font-size:22px;font-variant-numeric:tabular-nums}
+.relatorio table{font-size:18px;font-variant-numeric:tabular-nums}
+.relatorio tbody td{font-weight:600}
+.resume-line{font-size:19px}
+.resume-line strong{font-size:20px;font-variant-numeric:tabular-nums}
+@media(max-width:440px){.relatorio table{font-size:16px}.lancamento input.data,.lancamento input.qtd,.lancamento input.preco{font-size:20px}}
