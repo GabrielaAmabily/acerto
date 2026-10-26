@@ -41,3 +41,26 @@ th,td{padding:14px 8px}
 .resume-line{font-size:19px}
 .resume-line strong{font-size:20px;font-variant-numeric:tabular-nums}
 @media(max-width:440px){.relatorio table{font-size:16px}.lancamento input.data,.lancamento input.qtd,.lancamento input.preco{font-size:20px}}
+
+/* Ajuste do formulario para telas pequenas */
+.lancamento .fields > div{min-width:0}
+.lancamento .field-date{min-width:0;width:100%}
+.lancamento input.data{
+  display:block;
+  width:min(100%,260px);
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  font-weight:400;
+  font-size:19px;
+  padding:10px 12px;
+}
+.lancamento input.qtd,.lancamento input.preco{
+  min-width:0;
+  max-width:100%;
+  font-weight:400;
+}
+.lancamento .fields label{font-weight:500}
+@media(max-width:440px){
+  .lancamento input.data{width:min(100%,245px);font-size:18px}
+}
