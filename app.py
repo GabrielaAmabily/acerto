@@ -56,7 +56,7 @@ def calculate(payload):
         qtd_total += q
         data.append({'data': d.strftime('%d/%m/%Y'), 'qtd': int(q), 'preco': money(p), 'subtotal': money(subtotal)})
     base = (total/2 if meeiro else total).quantize(CENT, rounding=ROUND_HALF_UP)
-    preco_caixa = Decimal('0.75') if meeiro else Decimal('1.50')
+    preco_caixa = Decimal('0.80') if meeiro else Decimal('1.60')
     desconto = (qtd_total*preco_caixa if descontar else Decimal('0')).quantize(CENT, rounding=ROUND_HALF_UP)
     final = base-desconto
     if final < 0:
@@ -78,16 +78,16 @@ def report():
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=(210*mm, 297*mm), rightMargin=17*mm, leftMargin=17*mm, topMargin=17*mm, bottomMargin=17*mm)
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name='NameAcerto', parent=styles['Title'], fontName='Helvetica-Bold', fontSize=21, leading=26, alignment=TA_CENTER, spaceAfter=7))
-    styles.add(ParagraphStyle(name='AcertoSmall', parent=styles['Normal'], fontSize=9, leading=13))
-    styles.add(ParagraphStyle(name='AcertoRight', parent=styles['Normal'], fontSize=9, leading=13, alignment=TA_RIGHT))
-    story = [Paragraph(a['nome'].replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'), styles['NameAcerto']), Paragraph('RELATÓRIO DE ACERTO', ParagraphStyle(name='subtitle', parent=styles['Normal'], alignment=TA_CENTER, textColor=colors.HexColor('#64748b'), spaceAfter=18)),]
+    styles.add(ParagraphStyle(name='NameAcerto', parent=styles['Title'], fontName='Helvetica-Bold', fontSize=22, leading=28, textColor=colors.HexColor('#22654d'), alignment=TA_CENTER, spaceAfter=10))
+    styles.add(ParagraphStyle(name='AcertoSmall', parent=styles['Normal'], fontSize=11, leading=15))
+    styles.add(ParagraphStyle(name='AcertoRight', parent=styles['Normal'], fontSize=12, leading=17, alignment=TA_RIGHT))
+    story = [Paragraph(a['nome'].replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'), styles['NameAcerto']), Paragraph('RELATÓRIO DE ACERTO', ParagraphStyle(name='subtitle', parent=styles['Normal'], alignment=TA_CENTER, textColor=colors.HexColor('#64748b'), fontSize=11, leading=15, spaceAfter=20)),]
     header = ['Data', 'Caixas', 'Preço/caixa', 'Subtotal']
     tabledata = [[Paragraph(t,styles['AcertoSmall']) for t in header]]
     for l in a['lancamentos']:
         tabledata.append([Paragraph(l['data'], styles['AcertoSmall']), Paragraph(str(l['qtd']),styles['AcertoRight']), Paragraph(l['preco'], styles['AcertoRight']), Paragraph(l['subtotal'], styles['AcertoRight'])])
-    table = Table(tabledata, colWidths=[35*mm, 28*mm, 52*mm, 57*mm], repeatRows=1, hAlign='CENTER')
-    table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#eaf1ed')),('TEXTCOLOR',(0,0),(-1,0),colors.HexColor('#163d32')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f8faf9')]),('BOTTOMPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),8),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LINEBELOW',(0,0),(-1,0),0.8,colors.HexColor('#a9beb6')),('LINEBELOW',(0,1),(-1,-1),0.25,colors.HexColor('#e2e8f0'))]))
+    table = Table(tabledata, colWidths=[34*mm, 25*mm, 50*mm, 67*mm], repeatRows=1, hAlign='CENTER')
+    table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#eaf1ed')),('TEXTCOLOR',(0,0),(-1,0),colors.HexColor('#163d32')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f8faf9')]),('BOTTOMPADDING',(0,0),(-1,-1),11),('TOPPADDING',(0,0),(-1,-1),11),('RIGHTPADDING',(0,0),(-1,-1),9),('LEFTPADDING',(0,0),(-1,-1),9),('ALIGN',(1,0),(-1,-1),'RIGHT'),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LINEBELOW',(0,0),(-1,0),0.8,colors.HexColor('#a9beb6')),('LINEBELOW',(0,1),(-1,-1),0.25,colors.HexColor('#e2e8f0'))]))
     story += [table,Spacer(1,14*mm)]
     summary = [('Soma total da produção', a['total'])]
     if a['meeiro']:
@@ -96,8 +96,8 @@ def report():
         summary += [(f"Desconto de embalagem ({a['preco_caixa']} por caixa)",'- '+a['desconto'])]
     summary.append(('TOTAL A PAGAR',a['final']))
     summary_rows = [[Paragraph(t, styles['AcertoSmall']), Paragraph(v,styles['AcertoRight'])] for t,v in summary]
-    summ = Table(summary_rows,colWidths=[105*mm,67*mm],hAlign='CENTER')
-    summ.setStyle(TableStyle([('BACKGROUND',(0,-1),(-1,-1),colors.HexColor('#eaf1ed')),('TOPPADDING',(0,0),(-1,-1),9),('BOTTOMPADDING',(0,0),(-1,-1),9),('LINEABOVE',(0,-1),(-1,-1),0.8,colors.HexColor('#266b54'))]))
+    summ = Table(summary_rows,colWidths=[109*mm,67*mm],hAlign='CENTER')
+    summ.setStyle(TableStyle([('BACKGROUND',(0,-1),(-1,-1),colors.HexColor('#eaf1ed')),('TOPPADDING',(0,0),(-1,-1),11),('BOTTOMPADDING',(0,0),(-1,-1),11),('LINEABOVE',(0,-1),(-1,-1),0.8,colors.HexColor('#266b54'))]))
     story += [KeepTogether([summ])]
     doc.build(story)
     buffer.seek(0)
